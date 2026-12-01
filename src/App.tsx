@@ -14,6 +14,7 @@ import CookieButton from "@/components/CookieButton";
 import CookiePreferences from "@/components/CookiePreferences";
 import Index from "./pages/Index.tsx";
 import MenuPage from "./pages/MenuPage.tsx";
+import Bottega from "./pages/Bottega.tsx";
 import ChiSiamo from "./pages/ChiSiamo.tsx";
 import LaNostraStoria from "./pages/LaNostraStoria.tsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
@@ -44,6 +45,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/la-nostra-storia" element={<LaNostraStoria />} />
             <Route path="/menu" element={<MenuPage />} />
+            <Route path="/bottega" element={<Bottega />} />
             <Route path="/chi-siamo" element={<ChiSiamo />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/cookie-policy" element={<CookiePolicy />} />

@@ -48,6 +48,9 @@ const Footer = () => {
         </div>
         <div className="border-t border-background/10 mt-12 pt-8">
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-xs">
+            <Link to="/bottega" className="text-background/80 hover:text-primary transition-colors">
+              La Bottega
+            </Link>
             <Link to="/privacy-policy" className="text-background/80 hover:text-primary transition-colors">
               Privacy Policy
             </Link>

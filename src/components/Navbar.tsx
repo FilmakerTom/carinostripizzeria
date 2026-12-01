@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 const navLinks: { label: string; to: string; soon?: boolean }[] = [
   { label: "Home", to: "/" },
   { label: "La Nostra Storia", to: "/la-nostra-storia" },
+  { label: "La Bottega", to: "/bottega" },
   { label: "Menù", to: "/menu" },
   { label: "Chi Siamo", to: "/chi-siamo" },
 ];

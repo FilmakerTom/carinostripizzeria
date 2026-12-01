@@ -9,3 +9,9 @@
 - [x] Add home event, global dismissible bar and navigation offset.
 - [x] Add conditional Event metadata and Italian-time expiry.
 - [x] Test expiry, session dismissal, desktop/mobile links and layout.
+
+## La Bottega
+- [x] Add structured placeholder catalogue and WhatsApp booking links.
+- [x] Build responsive Bottega page with filters, product details and weekend contacts.
+- [x] Add navigation, footer, sitemap and content-index links.
+- [x] Verify filters, dialogs, booking links and desktop/mobile navigation.

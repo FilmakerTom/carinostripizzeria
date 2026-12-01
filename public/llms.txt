@@ -8,6 +8,7 @@ Carinostri propone pizze tradizionali e stagionali, taglieri di affettati e form
 
 - [Home](/): Presentazione della pizzeria e selezione di pizze di stagione.
 - [Menù](/menu): Carta completa di antipasti, pizze, sandwiches, birre, vini e bevande con prezzi.
+- [La Bottega](/bottega): Panettoni e altri lievitati a lievito madre prenotabili per il ritiro nel weekend.
 - [Chi Siamo](/chi-siamo): Filosofia, valori e contatti della pizzeria a Sala d'Istrana.
 
 ## Optional

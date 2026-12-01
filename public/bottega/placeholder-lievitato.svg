@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#F6F2EB"/>
+  <g opacity=".08" stroke="#B65534" stroke-width="2">
+    <path d="M0 150h1200M0 300h1200M0 450h1200M0 600h1200M0 750h1200"/>
+    <path d="M150 0v900M300 0v900M450 0v900M600 0v900M750 0v900M900 0v900M1050 0v900"/>
+  </g>
+  <g stroke="#B65534" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M405 485h390l-34 190c-4 23-24 40-47 40H486c-23 0-43-17-47-40l-34-190Z" fill="#F6F2EB"/>
+    <path d="M435 485c0-115 74-210 165-210s165 95 165 210"/>
+    <path d="M475 485c0-84 56-152 125-152s125 68 125 152" opacity=".55"/>
+    <path d="M472 555v104M548 555v125M652 555v125M728 555v104" opacity=".45"/>
+  </g>
+  <text x="600" y="785" fill="#B65534" font-family="Georgia, serif" font-size="30" letter-spacing="8" text-anchor="middle">FOTO IN ARRIVO</text>
+  <text x="600" y="110" fill="#1D1D1B" font-family="Georgia, serif" font-size="38" text-anchor="middle">La Bottega di Carinostri</text>
+</svg>
