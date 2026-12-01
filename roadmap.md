@@ -15,3 +15,4 @@
 - [x] Build responsive Bottega page with filters, product details and weekend contacts.
 - [x] Add navigation, footer, sitemap and content-index links.
 - [x] Verify filters, dialogs, booking links and desktop/mobile navigation.
+- [x] Show confirmed Bottega pickup hours: Saturday 10:00-13:00, Sunday 10:00-13:00 and 15:30-19:00.

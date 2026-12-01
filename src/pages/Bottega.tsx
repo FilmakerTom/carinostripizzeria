@@ -24,6 +24,7 @@ import {
   categorieBottega,
   formatPrezzoBottega,
   getWhatsAppPrenotazioneUrl,
+  ORARI_BOTTEGA,
   prodottiBottega,
   type CategoriaBottega,
   type ProdottoBottega,
@@ -254,7 +255,13 @@ const Bottega = () => {
             <div className="flex flex-col items-center gap-3">
               <Clock className="text-primary" size={23} aria-hidden="true" />
               <h3 className="text-sm uppercase tracking-widest text-background">Orari del weekend</h3>
-              <p className="text-sm leading-relaxed text-background/80">Sabato e domenica<br />18:00 – 23:00</p>
+              <p className="text-sm leading-relaxed text-background/80">
+                {ORARI_BOTTEGA.map((orario) => (
+                  <span key={orario.giorno} className="block">
+                    {orario.giorno} {orario.fasce}
+                  </span>
+                ))}
+              </p>
             </div>
             <div className="flex flex-col items-center gap-3">
               <MapPin className="text-primary" size={23} aria-hidden="true" />

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatPrezzoBottega,
   getWhatsAppPrenotazioneUrl,
+  ORARI_BOTTEGA,
   prodottiBottega,
 } from "@/data/bottegaData";
 
@@ -34,5 +35,12 @@ describe("catalogo Bottega", () => {
   it("mostra i prezzi interi senza decimali superflui", () => {
     expect(formatPrezzoBottega(28)).toBe("€28");
     expect(formatPrezzoBottega(28.5)).toBe("€28,5");
+  });
+
+  it("riporta gli orari di ritiro corretti per sabato e domenica", () => {
+    expect(ORARI_BOTTEGA).toEqual([
+      { giorno: "Sabato", fasce: "10:00 – 13:00" },
+      { giorno: "Domenica", fasce: "10:00 – 13:00 e 15:30 – 19:00" },
+    ]);
   });
 });

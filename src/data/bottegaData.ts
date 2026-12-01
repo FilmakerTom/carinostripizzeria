@@ -23,6 +23,12 @@ export const categorieBottega: { id: CategoriaBottega; label: string }[] = [
 export const BOTTEGA_WHATSAPP = "393406264069";
 export const IMMAGINE_PLACEHOLDER_BOTTEGA = "/bottega/placeholder-lievitato.svg";
 
+// Orari di ritiro in Bottega: modifica qui se cambiano.
+export const ORARI_BOTTEGA: { giorno: string; fasce: string }[] = [
+  { giorno: "Sabato", fasce: "10:00 – 13:00" },
+  { giorno: "Domenica", fasce: "10:00 – 13:00 e 15:30 – 19:00" },
+];
+
 // Dati dimostrativi: modifica qui prodotti, prezzi, disponibilità e fotografie.
 export const prodottiBottega: ProdottoBottega[] = [
   {
