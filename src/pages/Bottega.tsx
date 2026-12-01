@@ -10,7 +10,6 @@ import {
   ShoppingBag,
   Wheat,
 } from "lucide-react";
-import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import {
@@ -281,8 +280,6 @@ const Bottega = () => {
           </div>
         </Reveal>
       </section>
-
-      <Footer />
 
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         {selected && (
