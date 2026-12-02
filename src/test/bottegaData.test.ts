@@ -7,29 +7,27 @@ import {
 } from "@/data/bottegaData";
 
 describe("catalogo Bottega", () => {
-  it("contiene quattro panettoni e due altri lievitati con slug unici", () => {
-    expect(prodottiBottega.filter((p) => p.categoria === "panettoni")).toHaveLength(4);
-    expect(prodottiBottega.filter((p) => p.categoria === "altri-lievitati")).toHaveLength(2);
+  it("contiene gli otto panettoni con slug unici e senza prezzi", () => {
+    expect(prodottiBottega.filter((p) => p.categoria === "panettoni")).toHaveLength(8);
+    expect(prodottiBottega.filter((p) => p.categoria === "altri-lievitati")).toHaveLength(0);
     expect(new Set(prodottiBottega.map((p) => p.slug)).size).toBe(prodottiBottega.length);
+    expect(prodottiBottega.every((p) => p.prezzo === undefined)).toBe(true);
   });
 
-  it("mantiene ogni prodotto completo dei dati necessari alla scheda e al dettaglio", () => {
+  it("mantiene ogni prodotto con i dati necessari alla scheda", () => {
     for (const prodotto of prodottiBottega) {
       expect(prodotto.id).toBeTruthy();
-      expect(prodotto.descrizioneCompleta).toBeTruthy();
-      expect(prodotto.ingredienti.length).toBeGreaterThan(0);
-      expect(prodotto.allergeni.length).toBeGreaterThan(0);
-      expect(prodotto.peso).toBeTruthy();
-      expect(prodotto.prezzo).toBeGreaterThan(0);
+      expect(prodotto.nome).toBeTruthy();
+      expect(prodotto.descrizione).toBeTruthy();
       expect(prodotto.immagine).toBeTruthy();
       expect(typeof prodotto.disponibile).toBe("boolean");
     }
   });
 
-  it("precompila WhatsApp con il nome del prodotto scelto", () => {
+  it("precompila WhatsApp con il nome del panettone scelto", () => {
     const url = getWhatsAppPrenotazioneUrl(prodottiBottega[0]);
     expect(url).toContain("https://wa.me/393406264069?text=");
-    expect(decodeURIComponent(url)).toContain("vorrei prenotare Panettone Classico alla Bottega");
+    expect(decodeURIComponent(url)).toContain("Ciao carinostri, vorrei prenotare: Panettone classico.");
   });
 
   it("mostra i prezzi interi senza decimali superflui", () => {

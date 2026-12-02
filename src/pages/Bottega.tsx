@@ -20,9 +20,12 @@ import {
 } from "@/components/ui/dialog";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import {
+  BOTTEGA_TELEFONO,
+  BOTTEGA_TELEFONO_LABEL,
   categorieBottega,
   formatPrezzoBottega,
   getWhatsAppPrenotazioneUrl,
+  nomeCompletoProdotto,
   ORARI_BOTTEGA,
   prodottiBottega,
   type CategoriaBottega,
@@ -57,7 +60,7 @@ const Reveal = ({
 const ProductImage = ({ prodotto, className = "" }: { prodotto: ProdottoBottega; className?: string }) => (
   <img
     src={prodotto.immagine}
-    alt={`Immagine di ${prodotto.nome}`}
+    alt={`Immagine di ${nomeCompletoProdotto(prodotto)}`}
     loading="lazy"
     className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${className}`}
   />
@@ -70,7 +73,7 @@ const BookingButton = ({ prodotto, className = "" }: { prodotto: ProdottoBottega
         href={getWhatsAppPrenotazioneUrl(prodotto)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Prenota ${prodotto.nome} su WhatsApp`}
+        aria-label={`Prenota ${nomeCompletoProdotto(prodotto)} su WhatsApp`}
       >
         <MessageCircle aria-hidden="true" />
         Prenota
@@ -81,6 +84,26 @@ const BookingButton = ({ prodotto, className = "" }: { prodotto: ProdottoBottega
   </Button>
 );
 
+const CallButton = ({ prodotto, className = "" }: { prodotto: ProdottoBottega; className?: string }) => (
+  <Button asChild variant="outline" className={className}>
+    <a href={`tel:${BOTTEGA_TELEFONO}`} aria-label={`Chiama per informazioni su ${nomeCompletoProdotto(prodotto)}`}>
+      <Phone aria-hidden="true" />
+      Chiama
+    </a>
+  </Button>
+);
+
+const PriceLabel = ({ prezzo, className = "" }: { prezzo?: number; className?: string }) =>
+  prezzo !== undefined ? (
+    <span className={`font-semibold text-primary ${className}`}>{formatPrezzoBottega(prezzo)}</span>
+  ) : (
+    <span className="text-xs uppercase tracking-widest text-primary">Prezzo su richiesta</span>
+  );
+
+const categorieAttive = categorieBottega.filter((item) =>
+  prodottiBottega.some((prodotto) => prodotto.categoria === item.id),
+);
+
 const Bottega = () => {
   const [categoria, setCategoria] = useState<CategoriaBottega>("panettoni");
   const [selected, setSelected] = useState<ProdottoBottega | null>(null);
@@ -89,8 +112,8 @@ const Bottega = () => {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <SEO
-        title="La Bottega di Carinostri · Lievitati a Lievito Madre"
-        description="Panettoni e altri lievitati fatti in casa con il nostro lievito madre. Prenota su WhatsApp e ritira nel weekend da Carinostri a Sala d'Istrana."
+        title="La Bottega di carinostri · Panettoni a lievito madre"
+        description="Panettoni fatti in casa con il nostro lievito madre. Prenota su WhatsApp e ritira nel weekend da carinostri a Sala d'Istrana."
         path="/bottega"
       />
 
@@ -105,12 +128,12 @@ const Bottega = () => {
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <p className="mb-4 text-xs uppercase tracking-[0.3em] text-primary">Dal nostro lievito madre</p>
           <h1 className="text-4xl font-normal leading-tight text-background sm:text-5xl md:text-6xl">
-            La Bottega di Carinostri
+            La Bottega di carinostri
           </h1>
           <div className="mx-auto my-6 h-px w-12 bg-primary" />
           <p className="text-base leading-relaxed text-background/85 md:text-lg">I nostri lievitati, ogni weekend</p>
           <Button asChild size="lg" className="mt-8 tracking-widest uppercase">
-            <a href="#prodotti">Scopri i lievitati</a>
+            <a href="#prodotti">Scopri i panettoni</a>
           </Button>
         </div>
       </section>
@@ -125,7 +148,7 @@ const Bottega = () => {
           <h2 className="text-3xl font-normal text-foreground md:text-4xl">Cos'è la Bottega</h2>
           <div className="mx-auto my-6 h-px w-10 bg-primary" />
           <p className="leading-relaxed text-muted-foreground">
-            La Bottega è un piccolo negozio dentro Carinostri, nello stesso posto della pizzeria. Nel weekend potete
+            La Bottega è un piccolo negozio dentro carinostri, nello stesso posto della pizzeria. Nel weekend potete
             trovare i lievitati che prepariamo in casa, con lo stesso lievito madre e la stessa cura dei nostri impasti.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
@@ -139,15 +162,16 @@ const Bottega = () => {
         <div className="mx-auto max-w-6xl">
           <Reveal className="text-center">
             <p className="mb-3 text-xs uppercase tracking-[0.3em] text-primary">Fatti da noi</p>
-            <h2 className="text-3xl font-normal text-card-foreground md:text-4xl">I lievitati della Bottega</h2>
+            <h2 className="text-3xl font-normal text-card-foreground md:text-4xl">I panettoni della Bottega</h2>
             <div className="mx-auto my-6 h-px w-10 bg-primary" />
             <p className="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Scegli il tuo lievitato e prenotalo su WhatsApp. La disponibilità viene confermata prima del ritiro.
+              Scegli il tuo panettone e prenotalo su WhatsApp. Per prezzi e informazioni chiamaci al {BOTTEGA_TELEFONO_LABEL}.
             </p>
           </Reveal>
 
+          {categorieAttive.length > 1 && (
           <div className="mt-8 flex flex-wrap justify-center gap-3" aria-label="Filtra i prodotti per categoria">
-            {categorieBottega.map((item) => (
+            {categorieAttive.map((item) => (
               <Button
                 key={item.id}
                 type="button"
@@ -160,6 +184,7 @@ const Bottega = () => {
               </Button>
             ))}
           </div>
+          )}
 
           <div key={categoria} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {prodottiFiltrati.map((prodotto, index) => (
@@ -186,15 +211,13 @@ const Bottega = () => {
                       <h3 className="text-2xl font-normal leading-tight text-foreground">{prodotto.nome}</h3>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{prodotto.descrizione}</p>
                       <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-                        <span className="text-xs uppercase tracking-widest text-muted-foreground">{prodotto.peso}</span>
-                        <span className="text-xl font-semibold text-primary">{formatPrezzoBottega(prodotto.prezzo)}</span>
+                        <span className="text-xs uppercase tracking-widest text-muted-foreground">{prodotto.peso ?? ""}</span>
+                        <PriceLabel prezzo={prodotto.prezzo} className="text-xl" />
                       </div>
                     </div>
                   </button>
                   <div className="grid grid-cols-2 gap-2 px-5 pb-5">
-                    <Button type="button" variant="outline" onClick={() => setSelected(prodotto)}>
-                      Dettagli
-                    </Button>
+                    <CallButton prodotto={prodotto} />
                     <BookingButton prodotto={prodotto} />
                   </div>
                 </article>
@@ -226,7 +249,7 @@ const Bottega = () => {
               {
                 icon: ShoppingBag,
                 title: "Ritiri in bottega",
-                text: "Passi da Carinostri nel weekend e ritiri il tuo lievitato appena preparato.",
+                text: "Passi da carinostri nel weekend e ritiri il tuo panettone.",
               },
             ].map((passo, index) => (
               <Reveal key={passo.title} delay={index * 100}>
@@ -293,22 +316,34 @@ const Bottega = () => {
                   {categorieBottega.find((item) => item.id === selected.categoria)?.label}
                 </p>
                 <DialogTitle className="pr-6 text-3xl font-normal leading-tight text-foreground">{selected.nome}</DialogTitle>
-                <DialogDescription className="mt-4 leading-relaxed">{selected.descrizioneCompleta}</DialogDescription>
-                <div className="mt-6 space-y-5 text-sm">
-                  <div>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-foreground">Ingredienti</h3>
-                    <p className="leading-relaxed text-muted-foreground">{selected.ingredienti.join(", ")}.</p>
+                <DialogDescription className="mt-4 leading-relaxed">{selected.descrizione}</DialogDescription>
+                {(selected.ingredienti?.length || selected.allergeni?.length) ? (
+                  <div className="mt-6 space-y-5 text-sm">
+                    {selected.ingredienti?.length ? (
+                      <div>
+                        <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-foreground">Ingredienti</h3>
+                        <p className="leading-relaxed text-muted-foreground">{selected.ingredienti.join(", ")}.</p>
+                      </div>
+                    ) : null}
+                    {selected.allergeni?.length ? (
+                      <div>
+                        <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-foreground">Allergeni</h3>
+                        <p className="leading-relaxed text-muted-foreground">{selected.allergeni.join(", ")}.</p>
+                      </div>
+                    ) : null}
                   </div>
-                  <div>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-foreground">Allergeni</h3>
-                    <p className="leading-relaxed text-muted-foreground">{selected.allergeni.join(", ")}.</p>
-                  </div>
-                </div>
+                ) : null}
                 <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
-                  <span className="text-sm uppercase tracking-widest text-muted-foreground">{selected.peso}</span>
-                  <span className="text-2xl font-semibold text-primary">{formatPrezzoBottega(selected.prezzo)}</span>
+                  <span className="text-sm uppercase tracking-widest text-muted-foreground">{selected.peso ?? ""}</span>
+                  <PriceLabel prezzo={selected.prezzo} className="text-2xl" />
                 </div>
-                <BookingButton prodotto={selected} className="mt-5 w-full" />
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Per prezzo e informazioni chiamaci al {BOTTEGA_TELEFONO_LABEL}.
+                </p>
+                <div className="mt-5 grid grid-cols-2 gap-2">
+                  <CallButton prodotto={selected} />
+                  <BookingButton prodotto={selected} />
+                </div>
               </div>
             </div>
           </DialogContent>
