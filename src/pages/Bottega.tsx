@@ -4,7 +4,6 @@ import {
   Clock,
   Mail,
   MapPin,
-  MessageCircle,
   BadgeCheck,
   Phone,
   ShoppingBag,
@@ -24,7 +23,6 @@ import {
   BOTTEGA_TELEFONO_LABEL,
   categorieBottega,
   formatPrezzoBottega,
-  getWhatsAppPrenotazioneUrl,
   nomeCompletoProdotto,
   ORARI_BOTTEGA,
   prodottiBottega,
@@ -66,26 +64,8 @@ const ProductImage = ({ prodotto, className = "" }: { prodotto: ProdottoBottega;
   />
 );
 
-const BookingButton = ({ prodotto, className = "" }: { prodotto: ProdottoBottega; className?: string }) => (
-  <Button asChild={prodotto.disponibile} disabled={!prodotto.disponibile} className={className}>
-    {prodotto.disponibile ? (
-      <a
-        href={getWhatsAppPrenotazioneUrl(prodotto)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Prenota ${nomeCompletoProdotto(prodotto)} su WhatsApp`}
-      >
-        <MessageCircle aria-hidden="true" />
-        Prenota
-      </a>
-    ) : (
-      <>Non disponibile</>
-    )}
-  </Button>
-);
-
 const CallButton = ({ prodotto, className = "" }: { prodotto: ProdottoBottega; className?: string }) => (
-  <Button asChild variant="outline" className={className}>
+  <Button asChild className={className}>
     <a href={`tel:${BOTTEGA_TELEFONO}`} aria-label={`Chiama per informazioni su ${nomeCompletoProdotto(prodotto)}`}>
       <Phone aria-hidden="true" />
       Chiama
@@ -113,7 +93,7 @@ const Bottega = () => {
     <div className="min-h-screen overflow-x-hidden">
       <SEO
         title="La Bottega di carinostri · Panettoni a lievito madre"
-        description="Panettoni fatti in casa con il nostro lievito madre. Prenota su WhatsApp e ritira nel weekend da carinostri a Sala d'Istrana."
+        description="Panettoni fatti in casa con il nostro lievito madre. Prenota con una telefonata e ritira nel weekend da carinostri a Sala d'Istrana."
         path="/bottega"
       />
 
@@ -165,7 +145,7 @@ const Bottega = () => {
             <h2 className="text-3xl font-normal text-card-foreground md:text-4xl">I panettoni della Bottega</h2>
             <div className="mx-auto my-6 h-px w-10 bg-primary" />
             <p className="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Scegli il tuo panettone e prenotalo su WhatsApp. Per prezzi e informazioni chiamaci al {BOTTEGA_TELEFONO_LABEL}.
+              Scegli il tuo panettone e chiamaci al {BOTTEGA_TELEFONO_LABEL} per prenotarlo o per avere informazioni.
             </p>
           </Reveal>
 
@@ -212,13 +192,12 @@ const Bottega = () => {
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{prodotto.descrizione}</p>
                       <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
                         <span className="text-xs uppercase tracking-widest text-muted-foreground">{prodotto.peso ?? ""}</span>
-                        <PriceLabel prezzo={prodotto.prezzo} className="text-xl" />
+                        {prodotto.prezzo !== undefined && <PriceLabel prezzo={prodotto.prezzo} className="text-xl" />}
                       </div>
                     </div>
                   </button>
-                  <div className="grid grid-cols-2 gap-2 px-5 pb-5">
-                    <CallButton prodotto={prodotto} />
-                    <BookingButton prodotto={prodotto} />
+                  <div className="px-5 pb-5">
+                    <CallButton prodotto={prodotto} className="w-full" />
                   </div>
                 </article>
               </Reveal>
@@ -239,12 +218,12 @@ const Bottega = () => {
               {
                 icon: CalendarCheck,
                 title: "Prenoti",
-                text: "Scegli un prodotto e inviaci la richiesta su WhatsApp con il pulsante Prenota.",
+                text: "Scegli il tuo panettone e facci uno squillo con il pulsante Chiama.",
               },
               {
                 icon: BadgeCheck,
                 title: "Ricevi conferma",
-                text: "Ti rispondiamo per confermare la disponibilità e accordarci sul ritiro.",
+                text: "Al telefono ti confermiamo la disponibilità e ci mettiamo d'accordo per il ritiro.",
               },
               {
                 icon: ShoppingBag,
@@ -335,15 +314,9 @@ const Bottega = () => {
                 ) : null}
                 <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
                   <span className="text-sm uppercase tracking-widest text-muted-foreground">{selected.peso ?? ""}</span>
-                  <PriceLabel prezzo={selected.prezzo} className="text-2xl" />
+                  {selected.prezzo !== undefined && <PriceLabel prezzo={selected.prezzo} className="text-2xl" />}
                 </div>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Per prezzo e informazioni chiamaci al {BOTTEGA_TELEFONO_LABEL}.
-                </p>
-                <div className="mt-5 grid grid-cols-2 gap-2">
-                  <CallButton prodotto={selected} />
-                  <BookingButton prodotto={selected} />
-                </div>
+                <CallButton prodotto={selected} className="mt-5 w-full" />
               </div>
             </div>
           </DialogContent>
