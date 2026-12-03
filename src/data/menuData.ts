@@ -1,6 +1,6 @@
-import stagRad01 from "@/assets/stagionale-radicchio-zola-noci.jpg.asset.json";
 import stagRad02 from "@/assets/stagionale-radicchio-sopressa.jpg.asset.json";
-import stagRad03 from "@/assets/stagionale-radicchio-03.jpg.asset.json";
+import stagFeste from "@/assets/stagionale-pizza-delle-feste.jpg.asset.json";
+import stagNatale from "@/assets/stagionale-buon-natale.jpg.asset.json";
 
 export interface MenuItem {
   name: string;
@@ -80,9 +80,9 @@ export const pizzeTonno: MenuItem[] = [
 
 // ── LE PIZZE DI STAGIONE ──
 export const pizzeStagione: MenuItem[] = [
-  { name: "Radicchio Zola e Noci", description: "Radicchio di Treviso, salsa di pomodoro, fiordilatte, gorgonzola e noci", price: "€13", image: stagRad01.url, imagePosition: "center 60%" },
   { name: "Radicchio Sopressa e Morlacco", description: "Radicchio di Treviso, fiordilatte, sopressa veneta e morlacco", price: "€13", image: stagRad02.url, imagePosition: "center 55%" },
-  { name: "Radicchio Alici e Pomodorini", description: "Salsa di radicchio e alici, radicchio di Treviso, pomodorini confit e timo", price: "€13", image: stagRad03.url, imagePosition: "center 60%" },
+  { name: "Pizza delle Feste", description: "Cotto affumicato, bufala campana DOP, frittatina, tartufo estivo", price: "€16", image: stagFeste.url, imagePosition: "center 55%" },
+  { name: "Buon Natale", description: "Pomodoro pelato, broccoli al vapore, cipolla viola caramellata, salsa di peperoni e arancia, pistacchi e acciughe del Cantabrico", price: "€16", image: stagNatale.url, imagePosition: "center 55%" },
 ];
 
 // ── LE PIZZE D.O.C. ──

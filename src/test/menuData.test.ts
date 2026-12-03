@@ -43,13 +43,13 @@ describe("menu prices and items (Carinostri)", () => {
     expect(names(cucinaPesce)).not.toContain("Baccalà alla vicentina");
   });
 
-  it("lists the three radicchio seasonal pizzas with their photos", () => {
+  it("lists the three seasonal pizzas with their photos", () => {
     expect(names(pizzeStagione)).toEqual([
-      "Radicchio Zola e Noci",
       "Radicchio Sopressa e Morlacco",
-      "Radicchio Alici e Pomodorini",
+      "Pizza delle Feste",
+      "Buon Natale",
     ]);
-    expect(pizzeStagione.map((i) => i.price)).toEqual(["€13", "€13", "€13"]);
+    expect(pizzeStagione.map((i) => i.price)).toEqual(["€13", "€16", "€16"]);
     pizzeStagione.forEach((i) => expect(i.image).toBeTruthy());
   });
 
