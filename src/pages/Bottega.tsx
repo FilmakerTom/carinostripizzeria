@@ -29,7 +29,7 @@ import {
   type CategoriaBottega,
   type ProdottoBottega,
 } from "@/data/bottegaData";
-import mattarelloImpasto from "@/assets/mattarello-impasto.jpg.asset.json";
+import bottegaRegaliNatale from "@/assets/bottega-regali-natale.jpg.asset.json";
 import pattern from "@/assets/pattern.svg";
 
 const Reveal = ({
@@ -99,8 +99,8 @@ const Bottega = () => {
 
       <section className="relative min-h-[68svh] flex items-center justify-center overflow-hidden bg-foreground px-5 pb-20 pt-32">
         <img
-          src={mattarelloImpasto.url}
-          alt="Lavorazione artigianale dell'impasto a lievito madre"
+          src={bottegaRegaliNatale.url}
+          alt="Pacchi regalo di Natale con fiocchi rossi e lucine"
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
