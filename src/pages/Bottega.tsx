@@ -108,7 +108,7 @@ const Bottega = () => {
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <p className="mb-4 text-xs uppercase tracking-[0.3em] text-primary">Dal nostro lievito madre</p>
           <h1 className="text-4xl font-normal leading-tight text-background sm:text-5xl md:text-6xl">
-            La Bottega di carinostri
+            La Bottega di Carinostri
           </h1>
           <div className="mx-auto my-6 h-px w-12 bg-primary" />
           <p className="text-base leading-relaxed text-background/85 md:text-lg">I nostri lievitati, ogni weekend</p>
